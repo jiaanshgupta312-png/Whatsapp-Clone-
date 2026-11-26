@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#075e54" />
+  <title>Convo — Messages</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <header class="side-header">
+        <button class="avatar my-avatar" title="Your profile">JD</button>
+        <div class="header-actions">
+          <button class="icon-btn" id="statusNav" title="Updates" aria-label="Updates">◉</button>
+          <button class="icon-btn" id="newChat" title="New chat" aria-label="New chat">＋</button>
+          <button class="icon-btn" id="menuButton" title="Menu" aria-label="Menu">⋮</button>
+        </div>
+      </header>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search or start a new chat" autocomplete="off" /></div>
+      <nav class="filters" aria-label="Chat filters">
+        <button class="filter active" data-filter="all">All</button><button class="filter" data-filter="unread">Unread <i id="unreadCount"></i></button><button class="filter" data-filter="favorites">Favorites</button><button class="filter" data-filter="groups">Groups</button>
+      </nav>
+      <div class="chat-list" id="chatList"></div>
+      <footer class="sidebar-footer"><span class="lock">▣</span> Your personal messages are <b>end-to-end encrypted</b></footer>
+    </aside>
+
+    <main class="conversation" id="conversation">
+      <section class="welcome" id="welcome"><div class="welcome-art"><div class="art-bubble bubble-one">Hey! 👋</div><div class="art-bubble bubble-two">How’s it going?</div><div class="art-phone">☏</div></div><h1>Keep your conversations going</h1><p>Send and receive messages without keeping your phone online.</p><div class="secure-note">▣ &nbsp; Your personal messages are end-to-end encrypted</div></section>
+      <section class="chat-view hidden" id="chatView">
+        <header class="chat-header"><button id="backButton" class="icon-btn back-btn" aria-label="Back to chats">‹</button><div class="avatar" id="activeAvatar"></div><div class="chat-heading"><strong id="activeName"></strong><span id="activePresence"></span></div><div class="header-actions chat-tools"><button class="icon-btn" id="videoCall" title="Video call">▣</button><button class="icon-btn" id="voiceCall" title="Voice call">☎</button><button class="icon-btn" id="chatSearch" title="Search in chat">⌕</button><button class="icon-btn" id="chatMenu" title="More options">⋮</button></div></header>
+        <div class="pinned hidden" id="pinnedBanner">⌑ <span></span><button aria-label="Dismiss pinned message">×</button></div>
+        <div class="messages" id="messages"></div>
+        <div class="typing hidden" id="typing"><i></i><i></i><i></i><span>typing</span></div>
+        <form class="composer" id="messageForm"><button class="icon-btn attach-btn" type="button" id="attachButton" title="Attach file">＋</button><input id="fileInput" type="file" hidden multiple accept="image/*,video/*,audio/*,.pdf,.txt" /><button class="icon-btn emoji-btn" type="button" id="emojiButton" title="Emoji">☺</button><input id="messageInput" placeholder="Type a message" autocomplete="off" /><button class="icon-btn mic-btn" type="button" id="micButton" title="Record a voice note">♩</button><button class="send-btn hidden" id="sendButton" aria-label="Send message">➤</button></form>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" id="modal"></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
